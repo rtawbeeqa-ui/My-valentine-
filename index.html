@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Valentine ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6f0;
+      padding-top: 60px;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #ff3366;
+    }
+
+    h2 {
+      font-size: 36px;
+      color: #cc0052;
+    }
+
+    h3 {
+      font-size: 28px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 20px;
+      margin: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Dancing NO button */
+    .dance {
+      position: relative;
+      animation: dance 0.6s infinite alternate;
+      background: #999;
+    }
+
+    @keyframes dance {
+      0% { left: -25px; }
+      100% { left: 25px; }
+    }
+
+    .gift {
+      background: #ff99bb;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>HI MY VALENTINE ❤️</h1>
+  <h2>HARI 😘</h2>
+  <button onclick="nextPage(1)">NEXT ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>WILL YOU BE MY VALENTINE? 💘</h1>
+
+  <button onclick="nextPage(2)">YES ❤️</button>
+  <br>
+  <button class="dance" onclick="noClick()">NO 💔</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>💌 OPEN THE ENVELOPE 💌</h1>
+  <h3>CHOOSE ONE GIFT 🎁</h3>
+
+  <button class="gift" onclick="nextPage(3)">🏏 JERSEY</button>
+  <button class="gift" onclick="nextPage(3)">🍫 CHOCOLATE</button>
+  <button class="gift" onclick="nextPage(3)">💐 BOUQUET</button>
+</div>
+
+<!-- PAGE 4 (LAST PAGE) -->
+<div class="page">
+  <h1>LOVE YOU A LOT ❤️❤️❤️</h1>
+  <h2>— RIHAAF 💕</h2>
+</div>
+
+<script>
+  function nextPage(pageNumber) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(p => p.classList.remove('active'));
+    pages[pageNumber].classList.add('active');
+  }
+
+  function noClick() {
+    alert("NO is not accepted 😜❤️ Try YES!");
+  }
+</script>
+
+</body>
+</html>
